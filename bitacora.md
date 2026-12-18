@@ -271,3 +271,23 @@ contarServicios(Cirugías)
     retorna 3
 
 La categoría Cirugías no tiene servicios propios. La función recorre sus dos subcategorías, recibe sus resultados y los suma, obteniendo un total de 3 servicios.
+
+
+## Día 3 - MiniReto 10:
+
+### Error: aplicar el descuento en cada llamada recursiva
+
+Si aplicamos el 10 % de descuento en cada llamada, el paquete de Cirugías se calcularía incorrectamente:
+
+- Esterilización: (280.000 + 350.000) × 0.9 = 567.000.
+- Limpieza dental: 150.000 × 0.9 = 135.000.
+- Cirugías: (567.000 + 135.000) × 0.9 = 631.800.
+
+El resultado es incorrecto porque el descuento se aplica dos veces.
+
+Cálculo correcto:
+
+- Total: 280.000 + 350.000 + 150.000 = 780.000.
+- Total con descuento: 780.000 × 0.9 = 702.000.
+
+Para evitar este error, se utiliza una función recursiva que suma los precios y otra función que aplica el descuento una sola vez al resultado final.

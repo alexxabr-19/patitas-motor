@@ -108,3 +108,129 @@ listarCatalogo(catalogo, 0);
 
 console.log("\nTotal de servicios:", contarServicios(catalogo));
 console.log("Profundidad:", profundidad(catalogo));
+
+function buscarServicio(categoria, nombre) {
+    for (const servicio of categoria.servicios) {
+        if (servicio.nombre === nombre) {
+            return servicio;
+        }
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        const encontrado = buscarServicio(subcategoria, nombre);
+
+        if (encontrado !== null) {
+            return encontrado;
+        }
+    }
+
+    return null;
+}
+
+function rutaDeServicio(categoria, nombre) {
+    for (const servicio of categoria.servicios) {
+        if (servicio.nombre === nombre) {
+            return [categoria.nombre, servicio.nombre];
+        }
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        const ruta = rutaDeServicio(subcategoria, nombre);
+
+        if (ruta !== null) {
+            return [categoria.nombre].concat(ruta);
+        }
+    }
+
+    return null;
+}
+
+function sumarPrecios(categoria) {
+    let total = 0;
+
+    for (const servicio of categoria.servicios) {
+        total += servicio.precio;
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        total += sumarPrecios(subcategoria);
+    }
+
+    return total;
+}
+
+function precioPaquete(categoria) {
+    const total = sumarPrecios(categoria);
+
+    return total * 0.9;
+}
+
+function serviciosEnRango(categoria, min, max) {
+    let encontrados = [];
+
+    for (const servicio of categoria.servicios) {
+        if (servicio.precio >= min && servicio.precio <= max) {
+            encontrados.push(servicio);
+        }
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        encontrados = encontrados.concat(
+            serviciosEnRango(subcategoria, min, max)
+        );
+    }
+
+    return encontrados;
+}
+
+console.log("\nBÚSQUEDA DE SERVICIOS");
+
+const nombres = [
+    "Consulta general",
+    "Consulta oftalmológica",
+    "Gata",
+    "Peluquería"
+];
+
+for (const nombre of nombres) {
+    console.log("\nServicio:", nombre);
+    console.log("Resultado:", buscarServicio(catalogo, nombre));
+    console.log("Ruta:", rutaDeServicio(catalogo, nombre));
+}
+
+console.log("\nPRECIO DE PAQUETES");
+
+const consultas = catalogo.subcategorias[0];
+const cirugias = catalogo.subcategorias[1];
+const oftalmologia = consultas.subcategorias[0].subcategorias[0];
+
+console.log("Consultas:", precioPaquete(consultas));
+console.log("Cirugías:", precioPaquete(cirugias));
+console.log("Oftalmología:", precioPaquete(oftalmologia));
+
+console.log("\nSERVICIOS ENTRE $80.000 Y $150.000");
+
+console.log(serviciosEnRango(catalogo, 80000, 150000));
+
+const catalogoOriginal = structuredClone(catalogo);
+
+catalogoOriginal.subcategorias[0].subcategorias[0].subcategorias = [];
+
+console.log("\nRango con el catálogo original:");
+console.log(serviciosEnRango(catalogoOriginal, 80000, 150000));
+
+console.log("\nRango sin coincidencias:");
+console.log(serviciosEnRango(catalogo, 1, 1000));
+
+console.log("\nCATEGORÍA VACÍA");
+
+const categoriaVacia = {
+    nombre: "Vacía",
+    servicios: [],
+    subcategorias: []
+};
+
+console.log(buscarServicio(categoriaVacia, "Gata"));
+console.log(rutaDeServicio(categoriaVacia, "Gata"));
+console.log(precioPaquete(categoriaVacia));
+console.log(serviciosEnRango(categoriaVacia, 80000, 150000));
