@@ -17,8 +17,11 @@ class Recepcion {
     llamarSiguiente() {
         if (!this.urgencias.estaVacia()) {
             return this.urgencias.desencolar();
-        } else {
+        } else if (!this.generales.estaVacia()) {
             return this.generales.desencolar();
+        } else {
+            console.log("No hay turnos en espera.");
+            return null;
         }
     }
 }

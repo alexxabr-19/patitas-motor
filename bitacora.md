@@ -228,3 +228,14 @@ Las pilas se muestran desde el tope hasta la base.
 | 8 | Rehacer | A, B, C | Agregar C, Agregar B, Agregar A | Vacía |
 
 Al agregar C, la pila de rehacer se vacía. Por eso, el último intento de rehacer no modifica el historial.
+
+
+## Día 2 - MiniReto 8
+
+### Tabla de estructuras
+
+| Estructura | Principio | Uso en Patitas | Complejidad de operaciones principales |
+|---|---|---|---|
+| ListaEnlazada | Secuencial | Gestionar los historiales clínicos. | Agregar al inicio y al final: O(1). Buscar, recorrer, insertar después y eliminar: O(n) en el peor caso. |
+| Cola | FIFO | Gestionar los turnos de urgencias y consultas generales. | Encolar, desencolar, ver frente, consultar tamaño y verificar si está vacía: O(1). |
+| Pila | LIFO | Almacenar acciones para deshacer y rehacer. | Apilar, desapilar, ver tope, consultar tamaño y verificar si está vacía: O(1). |
