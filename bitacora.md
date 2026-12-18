@@ -141,3 +141,44 @@ Por eso, debemos recorrer la lista desde la cabeza hasta encontrar ese nodo. La 
 | Acceder a la atención número k | O(n) | O(1) |
 | Buscar | O(n) | O(n) |
 | Eliminar la primera | O(1) | O(n) |
+
+
+## Día 2 - MiniReto 5
+
+### Después de encolar a Lola, Toby y Mía
+
+frente → [Lola] → [Toby] → [Mía] → null
+                             ↑
+                            final
+
+### Después de desencolar una vez
+
+frente → [Toby] → [Mía] → null
+                    ↑
+                   final
+
+Lola sale primero porque fue la primera en llegar.
+
+### Comparación de rendimiento con 100.000 turnos
+
+| Operación | Cola enlazada | Arreglo |
+|---|---|---|
+| Encolar (encolar / push) | 5.051 ms | 12.201 ms |
+| Desencolar (desencolar / shift) | 1.454 ms | 14.600 s |
+
+### Análisis de complejidad
+
+| Operación | Cola enlazada | Arreglo |
+|---|---|---|
+| Encolar | O(1) | O(1) amortizado |
+| Desencolar | O(1) | O(n) |
+| Ver frente | O(1) | O(1) |
+| Verificar si está vacía | O(1) | O(1) |
+| Consultar tamaño | O(1) | O(1) |
+
+### Explicación
+
+La cola enlazada permite encolar y desencolar en tiempo constante porque utiliza referencias directas al frente y al final.
+En cambio, shift() elimina el primer elemento de un arreglo y requiere reajustar los elementos restantes.
+Desencolar n elementos en la cola enlazada tiene una complejidad O(n), mientras que eliminarlos mediante shift() tiene una complejidad O(n²) en el análisis convencional.
+Los tiempos obtenidos corresponden a una ejecución de la prueba y pueden variar entre equipos y ejecuciones.
