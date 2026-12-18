@@ -291,3 +291,40 @@ Cálculo correcto:
 - Total con descuento: 780.000 × 0.9 = 702.000.
 
 Para evitar este error, se utiliza una función recursiva que suma los precios y otra función que aplica el descuento una sola vez al resultado final.
+
+
+## Día 3 - MiniReto 11
+
+### Impresión inversa
+
+La función imprimirAlReves realiza la llamada recursiva antes de imprimir el dato. Cuando llega a null, las llamadas pendientes terminan en orden inverso, permitiendo imprimir desde el último nodo hasta el primero sin utilizar arreglos ni pilas explícitas.
+
+### Prueba con 100.000 nodos
+
+Tamaño almacenado: 100000
+
+Resultado: RangeError: Maximum call stack size exceeded.
+
+El error ocurre porque cada llamada recursiva ocupa espacio en la pila de llamadas. Al recorrer una lista tan grande, se supera el límite de memoria disponible para la pila.
+
+La complejidad espacial de la recursión es O(n).
+
+### Comparación de complejidades en el peor caso
+
+| Operación | Tiempo iterativo | Memoria auxiliar iterativa | Tiempo recursivo | Memoria auxiliar recursiva |
+|---|---|---|---|---|
+| Contar nodos mediante recorrido | O(n) | O(1) | O(n) | O(n) |
+| Calcular costo total | O(n) | O(1) | O(n) | O(n) |
+| Buscar | O(n) | O(1) | O(n) | O(n) |
+| Imprimir al revés | O(n) | O(n) | O(n) | O(n) |
+
+La versión iterativa de impresión inversa utiliza un arreglo auxiliar.
+
+### Decisión final
+
+- Tamaño: utilizar obtenerTamanio(), porque consulta el tamaño almacenado en O(1), sin recorrer la lista.
+- Costo total: utilizar la versión iterativa porque requiere menos memoria.
+- Búsqueda: utilizar la versión iterativa para evitar desbordamientos de pila.
+- Impresión inversa: utilizar la versión iterativa con arreglo para manejar historiales grandes sin superar el límite de la pila de llamadas.
+
+Los métodos recursivos se conservan como parte del ejercicio.
