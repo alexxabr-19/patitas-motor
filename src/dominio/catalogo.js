@@ -103,12 +103,6 @@ function profundidad(categoria) {
     return mayor + 1;
 }
 
-console.log("CATÁLOGO DE SERVICIOS");
-listarCatalogo(catalogo, 0);
-
-console.log("\nTotal de servicios:", contarServicios(catalogo));
-console.log("Profundidad:", profundidad(catalogo));
-
 function buscarServicio(categoria, nombre) {
     for (const servicio of categoria.servicios) {
         if (servicio.nombre === nombre) {
@@ -183,54 +177,75 @@ function serviciosEnRango(categoria, min, max) {
     return encontrados;
 }
 
-console.log("\nBÚSQUEDA DE SERVICIOS");
+// Pruebas del catálogo
 
-const nombres = [
-    "Consulta general",
-    "Consulta oftalmológica",
-    "Gata",
-    "Peluquería"
-];
+if (require.main === module) {
+    console.log("CATÁLOGO DE SERVICIOS");
+    listarCatalogo(catalogo, 0);
 
-for (const nombre of nombres) {
-    console.log("\nServicio:", nombre);
-    console.log("Resultado:", buscarServicio(catalogo, nombre));
-    console.log("Ruta:", rutaDeServicio(catalogo, nombre));
+    console.log("\nTotal de servicios:", contarServicios(catalogo));
+    console.log("Profundidad:", profundidad(catalogo));
+
+    console.log("\nBÚSQUEDA DE SERVICIOS");
+
+    const nombres = [
+        "Consulta general",
+        "Consulta oftalmológica",
+        "Gata",
+        "Peluquería"
+    ];
+
+    for (const nombre of nombres) {
+        console.log("\nServicio:", nombre);
+        console.log("Resultado:", buscarServicio(catalogo, nombre));
+        console.log("Ruta:", rutaDeServicio(catalogo, nombre));
+    }
+
+    console.log("\nPRECIO DE PAQUETES");
+
+    const consultas = catalogo.subcategorias[0];
+    const cirugias = catalogo.subcategorias[1];
+    const oftalmologia = consultas.subcategorias[0].subcategorias[0];
+
+    console.log("Consultas:", precioPaquete(consultas));
+    console.log("Cirugías:", precioPaquete(cirugias));
+    console.log("Oftalmología:", precioPaquete(oftalmologia));
+
+    console.log("\nSERVICIOS ENTRE $80.000 Y $150.000");
+
+    console.log(serviciosEnRango(catalogo, 80000, 150000));
+
+    const catalogoOriginal = structuredClone(catalogo);
+
+    catalogoOriginal.subcategorias[0].subcategorias[0].subcategorias = [];
+
+    console.log("\nRango con el catálogo original:");
+    console.log(serviciosEnRango(catalogoOriginal, 80000, 150000));
+
+    console.log("\nRango sin coincidencias:");
+    console.log(serviciosEnRango(catalogo, 1, 1000));
+
+    console.log("\nCATEGORÍA VACÍA");
+
+    const categoriaVacia = {
+        nombre: "Vacía",
+        servicios: [],
+        subcategorias: []
+    };
+
+    console.log(buscarServicio(categoriaVacia, "Gata"));
+    console.log(rutaDeServicio(categoriaVacia, "Gata"));
+    console.log(precioPaquete(categoriaVacia));
+    console.log(serviciosEnRango(categoriaVacia, 80000, 150000));
 }
 
-console.log("\nPRECIO DE PAQUETES");
-
-const consultas = catalogo.subcategorias[0];
-const cirugias = catalogo.subcategorias[1];
-const oftalmologia = consultas.subcategorias[0].subcategorias[0];
-
-console.log("Consultas:", precioPaquete(consultas));
-console.log("Cirugías:", precioPaquete(cirugias));
-console.log("Oftalmología:", precioPaquete(oftalmologia));
-
-console.log("\nSERVICIOS ENTRE $80.000 Y $150.000");
-
-console.log(serviciosEnRango(catalogo, 80000, 150000));
-
-const catalogoOriginal = structuredClone(catalogo);
-
-catalogoOriginal.subcategorias[0].subcategorias[0].subcategorias = [];
-
-console.log("\nRango con el catálogo original:");
-console.log(serviciosEnRango(catalogoOriginal, 80000, 150000));
-
-console.log("\nRango sin coincidencias:");
-console.log(serviciosEnRango(catalogo, 1, 1000));
-
-console.log("\nCATEGORÍA VACÍA");
-
-const categoriaVacia = {
-    nombre: "Vacía",
-    servicios: [],
-    subcategorias: []
+module.exports = {
+    catalogo,
+    contarServicios,
+    listarCatalogo,
+    profundidad,
+    buscarServicio,
+    rutaDeServicio,
+    precioPaquete,
+    serviciosEnRango
 };
-
-console.log(buscarServicio(categoriaVacia, "Gata"));
-console.log(rutaDeServicio(categoriaVacia, "Gata"));
-console.log(precioPaquete(categoriaVacia));
-console.log(serviciosEnRango(categoriaVacia, 80000, 150000));

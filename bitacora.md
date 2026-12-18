@@ -327,4 +327,22 @@ La versión iterativa de impresión inversa utiliza un arreglo auxiliar.
 - Búsqueda: utilizar la versión iterativa para evitar desbordamientos de pila.
 - Impresión inversa: utilizar la versión iterativa con arreglo para manejar historiales grandes sin superar el límite de la pila de llamadas.
 
-Los métodos recursivos se conservan como parte del ejercicio.
+
+## Día 3 - MiniReto 12
+
+### Resumen final
+
+| MiniReto | Qué construí | Estructura elegida y motivo |
+|---|---|---|
+| 1 | Nodos enlazados manualmente. | Nodo, para conectar atenciones mediante referencias. |
+| 2 | Inserción y recorrido del historial. | Lista enlazada con cabeza y cola, para insertar en O(1). |
+| 3 | Búsqueda, inserción y eliminación. | Lista enlazada, para modificar conexiones sin perder el historial. |
+| 4 | Registro clínico y reporte v0.1. | Objeto con listas enlazadas, para organizar los historiales por mascota. |
+| 5 | Cola de turnos. | Cola FIFO, para respetar el orden de llegada. |
+| 6 | Recepción con urgencias. | Dos colas, para atender urgencias antes de consultas generales. |
+| 7 | Deshacer y rehacer. | Dos pilas LIFO, para revertir y restaurar las acciones más recientes. |
+| 8 | Simulación integrada v0.2. | Combinación de listas, colas y pilas para gestionar las atenciones. |
+| 9 | Catálogo de servicios anidado. | Objetos anidados y recursión, para recorrer diferentes niveles. |
+| 10 | Búsquedas, rutas y paquetes. | Recursión, para combinar resultados de distintas subcategorías. |
+| 11 | Operaciones recursivas del historial. | Recursión sobre nodos, para comparar sus resultados y consumo de memoria con las versiones iterativas. |
+| 12 | Motor Patitas v1.0. | Integración de todas las estructuras, demostración y pruebas finales. |
