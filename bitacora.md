@@ -239,3 +239,35 @@ Al agregar C, la pila de rehacer se vacía. Por eso, el último intento de rehac
 | ListaEnlazada | Secuencial | Gestionar los historiales clínicos. | Agregar al inicio y al final: O(1). Buscar, recorrer, insertar después y eliminar: O(n) en el peor caso. |
 | Cola | FIFO | Gestionar los turnos de urgencias y consultas generales. | Encolar, desencolar, ver frente, consultar tamaño y verificar si está vacía: O(1). |
 | Pila | LIFO | Almacenar acciones para deshacer y rehacer. | Apilar, desapilar, ver tope, consultar tamaño y verificar si está vacía: O(1). |
+
+
+## Día 3 - MiniReto 9
+
+### Diseño de las funciones
+
+| Función | Caso base | Reducción | Combinación |
+|---|---|---|---|
+| contarServicios | Si no hay subcategorías, devolver la cantidad de servicios propios. | Contar los servicios de cada subcategoría. | Sumar los servicios propios y los de las subcategorías. |
+| listarCatalogo | Si no hay subcategorías, mostrar únicamente la categoría y sus servicios. | Listar cada subcategoría aumentando el nivel en uno. | Mostrar la categoría y sus servicios, seguidos de sus subcategorías. |
+| profundidad | Si no hay subcategorías, devolver 1. | Calcular la profundidad de cada subcategoría. | Sumar 1 a la mayor profundidad encontrada. |
+
+### Traza de contarServicios sobre Cirugías
+
+contarServicios(Cirugías)
+    total = 0
+
+    contarServicios(Esterilización)
+        total = 2
+        retorna 2
+
+    total = 0 + 2 = 2
+
+    contarServicios(Limpieza dental)
+        total = 1
+        retorna 1
+
+    total = 2 + 1 = 3
+
+    retorna 3
+
+La categoría Cirugías no tiene servicios propios. La función recorre sus dos subcategorías, recibe sus resultados y los suma, obteniendo un total de 3 servicios.
