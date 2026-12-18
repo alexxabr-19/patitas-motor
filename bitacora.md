@@ -204,3 +204,27 @@ Cada atención dura 20 minutos y existe un solo consultorio.
 
 Urgencias: (10 + 15 + 0) / 3 = 8.33 minutos.
 Generales: (0 + 75 + 80 + 80) / 4 = 58.75 minutos.
+
+
+## Día 2 - MiniReto 7
+
+### Elección de la estructura
+
+Se implementó la pila con nodos porque permite reutilizar la clase Nodo y realizar todas sus operaciones en O(1), sin recorrer la estructura.
+
+### Traza de las acciones
+
+Las pilas se muestran desde el tope hasta la base.
+
+| Paso | Acción | Historial | Pila deshacer | Pila rehacer |
+|---|---|---|---|---|
+| 1 | Agregar A | A | Agregar A | Vacía |
+| 2 | Agregar B | A, B | Agregar B, Agregar A | Vacía |
+| 3 | Eliminar A | B | Eliminar A, Agregar B, Agregar A | Vacía |
+| 4 | Deshacer | A, B | Agregar B, Agregar A | Eliminar A |
+| 5 | Deshacer | A | Agregar A | Agregar B, Eliminar A |
+| 6 | Rehacer | A, B | Agregar B, Agregar A | Eliminar A |
+| 7 | Agregar C | A, B, C | Agregar C, Agregar B, Agregar A | Vacía |
+| 8 | Rehacer | A, B, C | Agregar C, Agregar B, Agregar A | Vacía |
+
+Al agregar C, la pila de rehacer se vacía. Por eso, el último intento de rehacer no modifica el historial.
