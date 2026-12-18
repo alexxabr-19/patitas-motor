@@ -182,3 +182,25 @@ La cola enlazada permite encolar y desencolar en tiempo constante porque utiliza
 En cambio, shift() elimina el primer elemento de un arreglo y requiere reajustar los elementos restantes.
 Desencolar n elementos en la cola enlazada tiene una complejidad O(n), mientras que eliminarlos mediante shift() tiene una complejidad O(n²) en el análisis convencional.
 Los tiempos obtenidos corresponden a una ejecución de la prueba y pueden variar entre equipos y ejecuciones.
+
+
+## Día 2 - MiniReto 6
+
+### Cálculo manual
+
+Cada atención dura 20 minutos y existe un solo consultorio.
+
+| Mascota | Tipo | Llegada | Inicio de atención | Espera (min) |
+|---|---|---|---|---|
+| Toby | General | 08:00 | 08:00 | 0 |
+| Luna | Urgencia | 08:10 | 08:20 | 10 |
+| Kira | Urgencia | 08:25 | 08:40 | 15 |
+| Rocky | Urgencia | 09:00 | 09:00 | 0 |
+| Max | General | 08:05 | 09:20 | 75 |
+| Simón | General | 08:20 | 09:40 | 80 |
+| Nala | General | 08:40 | 10:00 | 80 |
+
+### Promedios de espera
+
+Urgencias: (10 + 15 + 0) / 3 = 8.33 minutos.
+Generales: (0 + 75 + 80 + 80) / 4 = 58.75 minutos.
