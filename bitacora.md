@@ -128,3 +128,16 @@ Tamaño disminuye de 3 a 2.
 En una lista simplemente enlazada, cada nodo solo tiene una referencia al siguiente, no al anterior.
 Aunque conocemos directamente la cola, necesitamos encontrar el nodo anterior a ella para convertirlo en la nueva cola y asignar null a su propiedad siguiente.
 Por eso, debemos recorrer la lista desde la cabeza hasta encontrar ese nodo. La complejidad es O(n).
+
+
+## Día 1 - MiniReto 4
+
+### Comparación entre lista enlazada y arreglo
+
+| Operación | ListaEnlazada | Arreglo |
+|---|---|---|
+| Agregar al final | O(1) | O(1) amortizado |
+| Agregar al inicio | O(1) | O(n) |
+| Acceder a la atención número k | O(n) | O(1) |
+| Buscar | O(n) | O(n) |
+| Eliminar la primera | O(1) | O(n) |
