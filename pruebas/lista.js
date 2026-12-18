@@ -60,3 +60,73 @@ verificar(listaInicio, ["B", "A"]);
 // Caso 6: lista con varios nodos
 listaInicio.agregarAlInicio("C");
 verificar(listaInicio, ["C", "B", "A"]);
+
+
+console.log("\nPruebas del MiniReto 3 - Día 1");
+
+const lista = new ListaEnlazada();
+
+// Caso 1: eliminar en una lista vacía
+console.log("Eliminar en lista vacía");
+
+assert.strictEqual(lista.eliminar(function(dato) {
+    return dato === "A";
+}), null);
+
+verificar(lista, []);
+
+
+// Caso 2: eliminar el único nodo
+console.log("Eliminar el único nodo");
+
+lista.agregarAlFinal("A");
+
+assert.strictEqual(lista.eliminar(function(dato) {
+    return dato === "A";
+}), "A");
+
+verificar(lista, []);
+
+
+// Caso 3: eliminar la cabeza
+console.log("Eliminar la cabeza");
+
+lista.agregarAlFinal("A");
+lista.agregarAlFinal("B");
+lista.agregarAlFinal("C");
+
+assert.strictEqual(lista.eliminar(function(dato) {
+    return dato === "A";
+}), "A");
+
+verificar(lista, ["B", "C"]);
+
+
+// Caso 4: eliminar la cola
+console.log("Eliminar la cola");
+
+assert.strictEqual(lista.eliminar(function(dato) {
+    return dato === "C";
+}), "C");
+
+verificar(lista, ["B"]);
+
+
+// Caso 5: eliminar un dato inexistente
+console.log("Eliminar un dato inexistente");
+
+assert.strictEqual(lista.eliminar(function(dato) {
+    return dato === "X";
+}), null);
+
+verificar(lista, ["B"]);
+
+
+// Caso 6: insertar después de la cola
+console.log("Insertar después de la cola");
+
+lista.insertarDespuesDe(function(dato) {
+    return dato === "B";
+}, "C");
+
+verificar(lista, ["B", "C"]);

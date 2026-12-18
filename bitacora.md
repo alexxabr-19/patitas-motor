@@ -84,3 +84,47 @@ Tamaño: 4.
 
 ### Resultados de las pruebas
 Los seis casos de inserción y los dos estados iniciales de lista vacía fueron verificados correctamente.
+
+
+## Día 1 - MiniReto 3
+
+### Diagramas de eliminación
+
+#### Eliminar la cabeza
+
+Antes:   [A] → [B] → [C] → null
+Después: [B] → [C] → null
+
+Cabeza pasa a B.
+Cola permanece en C.
+Tamaño disminuye de 3 a 2.
+
+#### Eliminar un nodo intermedio
+
+Antes:   [A] → [B] → [C] → null
+Después: [A] → [C] → null
+
+A apunta directamente a C.
+Cabeza y cola permanecen iguales.
+Tamaño disminuye de 3 a 2.
+
+#### Eliminar la cola
+
+Antes:   [A] → [B] → [C] → null
+Después: [A] → [B] → null
+
+Cola pasa a B.
+El siguiente de B pasa a null.
+Tamaño disminuye de 3 a 2.
+
+### Análisis de complejidad
+| Método | Complejidad en el peor caso | Justificación |
+|---|---|---|
+| buscar | O(n) | Puede recorrer toda la lista para encontrar un dato. |
+| insertarDespuesDe | O(n) | Debe recorrer la lista para encontrar el nodo antes de insertar. |
+| eliminar | O(n) | Debe encontrar el nodo y actualizar las referencias. |
+
+### ¿Por qué eliminar la cola requiere recorrer la lista?
+En una lista simplemente enlazada, cada nodo solo tiene una referencia al siguiente, no al anterior.
+Aunque conocemos directamente la cola, necesitamos encontrar el nodo anterior a ella para convertirlo en la nueva cola y asignar null a su propiedad siguiente.
+Por eso, debemos recorrer la lista desde la cabeza hasta encontrar ese nodo. La complejidad es O(n).
